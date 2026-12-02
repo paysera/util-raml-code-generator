@@ -3,7 +3,7 @@
      */
     public function {{ php_generate_getter_name(property) }}()
     {
-{% if property.required == false and property.type == constant('TYPE_REFERENCE', property) %}
+{% if property.canBeNull and property.type == constant('TYPE_REFERENCE', property) %}
         if ($this->get('{{ property.name }}') === null) {
             return null;
         }
@@ -12,7 +12,7 @@
         return $this->get('{{ property.name }}');
 {% elseif property.type == constant('TYPE_REFERENCE', property) %}
         return (new {{ property.reference|extract_type_name }}())->setDataByReference($this->getByReference('{{ property.name }}'));
-{% else -%}
+{% else %}
         return $this->getByReference('{{ property.name }}');
 {% endif %}
     }

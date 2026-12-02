@@ -60,6 +60,10 @@ class PropertyDefinition
      */
     private $required;
 
+    private bool $nullable;
+
+    private ?string $declaredType;
+
     /**
      * @var Constant[]
      */
@@ -78,6 +82,8 @@ class PropertyDefinition
     public function __construct()
     {
         $this->required = false;
+        $this->nullable = false;
+        $this->declaredType = null;
         $this->constants = [];
         $this->ramlPrimitiveTypesMap = [
             PropertyDefinition::TYPE_NUMBER => PropertyDefinition::TYPE_STRING,
@@ -172,6 +178,11 @@ class PropertyDefinition
         return $this->required;
     }
 
+    public function canBeNull() : bool
+    {
+        return !$this->required || $this->nullable;
+    }
+
     /**
      * @param bool $required
      *
@@ -180,6 +191,28 @@ class PropertyDefinition
     public function setRequired($required)
     {
         $this->required = $required;
+        return $this;
+    }
+
+    public function isNullable() : bool
+    {
+        return $this->nullable;
+    }
+
+    public function setNullable(bool $nullable) : self
+    {
+        $this->nullable = $nullable;
+        return $this;
+    }
+
+    public function getDeclaredType() : ?string
+    {
+        return $this->declaredType;
+    }
+
+    public function setDeclaredType(?string $declaredType) : self
+    {
+        $this->declaredType = $declaredType;
         return $this;
     }
 

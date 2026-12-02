@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
+## 11.12.0
+### Added
+- Nullable property types in the PHP generators: `type: X | nil` or `type: X?` makes the generated accessor admit `null` independently of `required`. See [Nullable types](README.md#nullable-types) for the supported types and limits.
+- The enum of a nullable property may list `~`; that member generates no constant.
+### Changed
+- The JavaScript generator rejects a contract that declares a nullable property.
+### Fixed
+- The REST client getter of an `object` property is indented like the other getters.
+
 ## 11.11.5
 ### Fixed
 - Fixes PHP client generation issue by fixing Money object array hydration
