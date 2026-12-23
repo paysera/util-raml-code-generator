@@ -1,0 +1,25 @@
+#%RAML 1.0
+title: Named scalar with include
+types:
+  Currency:
+    type: string
+    enum: [EUR, USD]
+  Item:
+    type: string
+  OtherResult:
+    type: object
+    properties:
+      items:
+        type: array
+        items:
+          type: !include item.raml
+/convert:
+  post:
+    body:
+      application/json:
+        type: OtherResult
+    responses:
+      200:
+        body:
+          application/json:
+            type: OtherResult
