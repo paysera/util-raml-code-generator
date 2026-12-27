@@ -26,7 +26,7 @@ Currently this utility can:
     1. [traits/category-filter.raml](#raml/category/traits/category-filter.raml)
 1. [Custom annotations](#custom-annotations)
     1. [`(generator_method_name_override)`](#--generator-method-name-override--)
-1. [Generate and publish clients](#generate-and-publish-clients)
+1. [Generate and release clients](#generate-and-release-clients)
     1. [config.json format](#config.json-format)
 1. [Generate Javascript REST client](#generate-javascript-rest-client)
     1. [File tree](#javascript-client-file-tree)
@@ -209,7 +209,7 @@ annotationTypes:
 
 ```
 
-## Generate and publish clients
+## Generate and release clients
 
 1. Run `bin/console release:clients {path_to_config}`.
     * `path_to_config` path to `config.json` file.
@@ -223,6 +223,8 @@ This command will
 1. create a commit
 1. push commit
 1. create tag
+
+The command does not publish JavaScript packages. The CI of the client repository has to publish them after the push.
     
 #### config.json format 
 ```json
