@@ -103,13 +103,6 @@
             <tag name="paysera_client_release.release_step" type="php" position="80"/>
         </service>
 
-        <service id="paysera_client_release.release_step.publish_javascript_package"
-                 class="Paysera\Bundle\ClientReleaseBundle\Service\ReleaseStep\PublishJavascriptPackageStep">
-            <argument type="service" id="paysera_client_release.env_helper"/>
-            <tag name="paysera_client_release.release_step" type="javascript" position="90"/>
-        </service>
-
-
         <service id="paysera_client_release.release_step.remove_temp_dir"
                  class="Paysera\Bundle\ClientReleaseBundle\Service\ReleaseStep\RemoveTempDirStep">
             <argument type="service" id="filesystem"/>
