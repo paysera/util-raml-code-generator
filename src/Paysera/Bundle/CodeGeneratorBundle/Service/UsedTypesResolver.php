@@ -15,6 +15,13 @@ use Raml\TraitDefinition;
 
 class UsedTypesResolver
 {
+    private $bodyResolver;
+
+    public function __construct(BodyResolver $bodyResolver)
+    {
+        $this->bodyResolver = $bodyResolver;
+    }
+
     public function resolveUsedTypes(ApiDefinition $api)
     {
         $primaryTypes = [];
@@ -152,7 +159,7 @@ class UsedTypesResolver
             }
             /** @var Body $requestBody */
             foreach ($method->getBodies() as $requestBody) {
-                $types[] = $requestBody->getType()->getName();
+                $types = array_merge($types, $this->getBodyTypeNames($requestBody));
             }
         }
 
@@ -179,11 +186,16 @@ class UsedTypesResolver
             }
             /** @var Body $requestBody */
             foreach ($method->getBodies() as $requestBody) {
-                $types[] = $requestBody->getType()->getName();
+                $types = array_merge($types, $this->getBodyTypeNames($requestBody));
             }
         }
 
         return $types;
+    }
+
+    private function getBodyTypeNames(Body $body): array
+    {
+        return array_filter([$body->getType()->getName(), $this->bodyResolver->getArrayItemsTypeName($body)]);
     }
 
     private function getUsedTraitNames(TraitDefinition $trait, array $types)

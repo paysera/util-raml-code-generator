@@ -3,6 +3,7 @@
      * {{ method.type }} {{ resource.uri|raw }}
      *
      {% set arguments = generate_method_arguments(method, resource, api) %}
+     {%- set body = generate_body(method, api) -%}
      {%- for argument in arguments -%}
      * @param {{ ('{' ~ argument.type|extract_type_name ~ '}')|raw }} {{ argument.name|to_variable_name }}
      {% endfor -%}
@@ -12,7 +13,7 @@
         const request = createRequest(
             '{{ method.type }}',
             `{{ js_generate_uri(resource)|raw }}`,
-            {{ generate_body(method, api) == null ? 'null' : generate_body(method, api)|to_variable_name }},
+            {{ body is null ? 'null' : body.name|to_variable_name }}{% if body is not null and body.innerType is not null %}.map(item => item.getData()){% endif %},
         );
 
         return this.client

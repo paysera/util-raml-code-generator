@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="vendor_array_request_body_api.repository.item"
+                 class="Vendor\Test\ArrayRequestBodyApiBundle\Repository\ItemRepository"
+                 lazy="true">
+            <factory service="doctrine.orm.entity_manager" method="getRepository"/>
+            <argument>VendorArrayRequestBodyApiBundle:Item</argument>
+        </service>
+        <service id="vendor_array_request_body_api.repository.tag"
+                 class="Vendor\Test\ArrayRequestBodyApiBundle\Repository\TagRepository"
+                 lazy="true">
+            <factory service="doctrine.orm.entity_manager" method="getRepository"/>
+            <argument>VendorArrayRequestBodyApiBundle:Tag</argument>
+        </service>
+        
+    </services>
+</container>

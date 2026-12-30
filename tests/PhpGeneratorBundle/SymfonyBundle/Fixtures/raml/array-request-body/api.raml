@@ -1,0 +1,46 @@
+#%RAML 1.0
+title: Array Request Body API
+version: v1
+baseUri: https://example.com/array-request-body/rest/v1
+mediaType: application/json
+protocols: [ HTTPS ]
+
+uses:
+  Paysera: ../__library/rest.raml
+
+types:
+  Item: !include types/item.raml
+  Tag: !include types/tag.raml
+
+/items:
+  post:
+    description: Create items
+    body:
+      application/json:
+        type: Item[]
+    responses:
+      200:
+        body:
+          application/json:
+            type: Item[]
+  /{id}/tags:
+    put:
+      description: Replace item tags
+      body:
+        application/json:
+          type: array
+          items: Tag
+
+/prices:
+  put:
+    description: Replace prices, library item types are not supported yet
+    body:
+      application/json:
+        type: Paysera.Money[]
+
+/imports:
+  post:
+    description: Import item names
+    body:
+      text/csv:
+        type: string[]

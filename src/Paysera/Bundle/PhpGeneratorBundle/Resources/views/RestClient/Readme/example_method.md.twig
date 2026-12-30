@@ -28,7 +28,7 @@
 {% endif -%}
 {% for argument in arguments %}
 {% if argument.type != constant('TYPE_DEFAULT', argument) %}
-${{ argument.name|to_variable_name }} = new {{ argument.namespacedType }}();
+${{ argument.name|to_variable_name }} = {{ argument.innerType is null ? 'new ' ~ argument.namespacedType ~ '()' : '[new Entities\\' ~ argument.innerType ~ '()]' }};
 
 {% set type_definition = get_type_definition(argument, api) %}
 {% if type_definition is not null -%}
