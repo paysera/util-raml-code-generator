@@ -67,6 +67,7 @@
 
         <service id="paysera_code_generator.used_types_resolver"
                  class="Paysera\Bundle\CodeGeneratorBundle\Service\UsedTypesResolver">
+            <argument type="service" id="paysera_code_generator.body_resolver"/>
         </service>
         <service id="paysera_code_generator.string_converter"
                  class="Paysera\Bundle\CodeGeneratorBundle\Service\StringConverter">

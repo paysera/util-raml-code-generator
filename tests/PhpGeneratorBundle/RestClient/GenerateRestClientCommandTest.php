@@ -93,6 +93,7 @@ class GenerateRestClientCommandTest extends KernelTestCase
             ['money-collection'],
             ['issued-payment-card'],
             ['custom'],
+            ['array-request-body'],
             [
                 'apiName' => 'platform-version',
                 'libraryName' => null,

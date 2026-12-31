@@ -467,7 +467,7 @@ class BaseExtension extends Twig_Extension
     /**
      * @param Method $method
      * @param ApiDefinition $api
-     * @return string|null
+     * @return ArgumentDefinition|null
      */
     public function generateBody(Method $method, ApiDefinition $api)
     {
@@ -478,7 +478,7 @@ class BaseExtension extends Twig_Extension
         );
 
         if (count($arguments) > 0) {
-            return reset($arguments)->getName();
+            return reset($arguments);
         }
         return null;
     }
@@ -561,6 +561,14 @@ class BaseExtension extends Twig_Extension
             $bodyType = $body->getType()->getName();
             if ($body->getType() !== null && $api->getType($bodyType) !== null) {
                 $arguments[] = (new ArgumentDefinition(sprintf('%s', lcfirst($bodyType))))->setType($bodyType);
+                continue;
+            }
+            $itemsType = $this->bodyResolver->getArrayItemsTypeName($body);
+            if ($itemsType !== null && $api->getType($itemsType) !== null) {
+                $arguments[] = (new ArgumentDefinition(sprintf('%sList', lcfirst($itemsType))))
+                    ->setType(sprintf('%s[]', $itemsType))
+                    ->setInnerType($itemsType)
+                ;
             }
         }
 

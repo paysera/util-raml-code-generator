@@ -79,6 +79,7 @@ class GenerateSymfonyBundleCommandTest extends KernelTestCase
             ['questionnaire'],
             ['issued-payment-card'],
             ['custom'],
+            ['array-request-body'],
         ];
     }
 

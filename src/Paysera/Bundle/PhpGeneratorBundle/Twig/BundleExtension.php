@@ -136,7 +136,12 @@ class BundleExtension extends Twig_Extension
     public function generateMethodArguments(array $context, Method $method, Resource $resource, ApiDefinition $api)
     {
         $nameParts = $this->methodNameBuilder->getNameParts($resource->getUri());
-        $arguments = $this->apiMethodExtension->generateMethodArguments($context, $method, $resource, $api);
+        $arguments = array_filter(
+            $this->apiMethodExtension->generateMethodArguments($context, $method, $resource, $api),
+            function (ArgumentDefinition $argument) {
+                return $argument->getInnerType() === null;
+            }
+        );
         $baseUrlArguments = [];
         foreach ($this->getApiBaseUrlParameters($api) as $baseUrlParameter) {
             $name = $this->stringConverter->convertSlugToVariableName($baseUrlParameter->getKey());

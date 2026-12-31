@@ -69,6 +69,22 @@ class BodyResolver
         return null;
     }
 
+    public function getArrayItemsTypeName(Body $body): ?string
+    {
+        if ($body->getMediaType() !== self::BODY_JSON || !$body->getType() instanceof ArrayType) {
+            return null;
+        }
+
+        $itemsTypeName = $body->getType()->getItems()->getName();
+
+        return $this->isLibraryType($itemsTypeName) ? null : $itemsTypeName;
+    }
+
+    private function isLibraryType(string $typeName): bool
+    {
+        return strpos($typeName, '.') !== false;
+    }
+
     public function isRawResponse(Method $method)
     {
         $body = $this->getResponseBody($method);

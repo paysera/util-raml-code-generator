@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
+## 11.11.6
+### Fixed
+- JS and PHP REST clients now accept and send a request body that is an array of API types, e.g. `type: Item[]`. Previously the generated method had no argument for it and sent no body
+
 ## 11.11.5
 ### Fixed
 - Fixes PHP client generation issue by fixing Money object array hydration

@@ -156,6 +156,12 @@ class ApiMethodExtension extends Twig_Extension
         $arguments = $this->baseExtension->generateMethodArguments($method, $resource, $api);
         $configurationProvider = $this->getTypeConfigurationProvider($context);
         foreach ($arguments as $argument) {
+            if ($argument->getInnerType() !== null) {
+                $argument->setNamespacedType(
+                    sprintf('%s[]', $this->namespaceHelper->buildNamespace($argument->getInnerType()))
+                );
+                continue;
+            }
             $typeConfig = $configurationProvider->getTypeConfiguration($argument->getType());
             if ($typeConfig->getImportString() !== null) {
                 $argument
@@ -180,6 +186,11 @@ class ApiMethodExtension extends Twig_Extension
         foreach ($arguments as $argument) {
             if ($argument->getType() === ArgumentDefinition::TYPE_DEFAULT) {
                 $parts[] = '$' . $argument->getName();
+            } elseif ($argument->getInnerType() !== null) {
+                $parts[] = sprintf(
+                    'array $%s',
+                    $this->stringConverter->convertSlugToVariableName($argument->getName())
+                );
             } else {
                 $parts[] = sprintf(
                     '%s $%s',
@@ -249,7 +260,15 @@ class ApiMethodExtension extends Twig_Extension
         if ($generatedBody === null) {
             return 'null';
         }
-        return sprintf('$%s', $this->baseExtension->getVariableNameByCodeType($context, $generatedBody));
+        $variableName = $this->baseExtension->getVariableNameByCodeType($context, $generatedBody->getName());
+        if ($generatedBody->getInnerType() !== null) {
+            return sprintf(
+                'new Entity(array_map(function (%s $item) { return $item->getData(); }, array_values($%s)))',
+                $this->namespaceHelper->buildNamespace($generatedBody->getInnerType()),
+                $variableName
+            );
+        }
+        return sprintf('$%s', $variableName);
     }
 
     public function generateResultPopulator(array $context, Method $method, ApiDefinition $api): string

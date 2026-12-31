@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<routes xmlns="http://symfony.com/schema/routing"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://symfony.com/schema/routing http://symfony.com/schema/routing/routing-1.0.xsd">
+
+    <route id="vendor_array_request_body_api.update_item_tag" methods="PUT" path="/items/{id}/tags">
+        <default key="_controller">vendor_array_request_body_api.controller.item_api:updateItemTag</default>
+        <default key="api_key">vendor_array_request_body_api.item</default>
+        <option key="expose">true</option>
+    </route>
+    <route id="vendor_array_request_body_api.create_item" methods="POST" path="/items">
+        <default key="_controller">vendor_array_request_body_api.controller.item_api:createItem</default>
+        <default key="api_key">vendor_array_request_body_api.item</default>
+        <option key="expose">true</option>
+    </route>
+    <route id="vendor_array_request_body_api.update_price" methods="PUT" path="/prices">
+        <default key="_controller">vendor_array_request_body_api.controller.price_api:updatePrice</default>
+        <default key="api_key">vendor_array_request_body_api.price</default>
+        <option key="expose">true</option>
+    </route>
+    <route id="vendor_array_request_body_api.create_import" methods="POST" path="/imports">
+        <default key="_controller">vendor_array_request_body_api.controller.import_api:createImport</default>
+        <default key="api_key">vendor_array_request_body_api.import</default>
+        <option key="expose">true</option>
+    </route>
+</routes>
